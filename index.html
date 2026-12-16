@@ -59,7 +59,7 @@ async function signUp(){
  const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
  if(!email||password.length<6||!business){authMsg('Enter your email, a password of at least 6 characters, and your business name.');return}
  authBusy(true);authMsg('Creating your account…');
- const {data,error}=await supa.auth.signUp({email,password});
+ const {data,error}=await supa.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
  if(error){authMsg(error.message);authBusy(false);return}
  if(!data.session){authMsg('Account created. Check your email for the confirmation link, then return here and sign in.');authBusy(false);return}
  currentUser=data.session.user;
