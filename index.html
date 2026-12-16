@@ -30,7 +30,9 @@
 <div class="field auth-hidden" id="authBusinessField"><label>Business name (only when creating your account)</label><input id="authBusiness" autocomplete="organization" placeholder="My shop"></div>
 <button class="primary" id="signInBtn" onclick="signIn()">Sign in</button>
 <button class="primary secondary" id="signUpBtn" onclick="showSignUp()">Create account</button>
+<button class="primary secondary auth-hidden" id="backToSignInBtn" onclick="showSignIn()">Already have an account? Sign in</button>
 <button class="primary secondary" id="forgotBtn" onclick="sendPasswordReset()" style="margin-top:8px">Forgot password?</button>
+<button class="primary auth-hidden" id="finishSetupBtn" onclick="completeBusinessSetup()">Finish business setup</button>
 <div class="auth-message" id="authMessage" role="status">Sign in with your email and password. Your business name is only needed once, during setup.</div>
 <div id="recoveryPanel" class="auth-hidden">
   <div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
@@ -66,6 +68,7 @@ function showSignUp(){
  document.getElementById('signInBtn').classList.add('auth-hidden');
  document.getElementById('forgotBtn').classList.add('auth-hidden');
  document.getElementById('signUpBtn').textContent='Create business account';
+ document.getElementById('backToSignInBtn').classList.remove('auth-hidden');
  authMsg('Enter your business name once to create your workspace. It is not a password.');
 }
 function showSignIn(){
@@ -73,6 +76,8 @@ function showSignIn(){
  document.getElementById('signInBtn').classList.remove('auth-hidden');
  document.getElementById('forgotBtn').classList.remove('auth-hidden');
  document.getElementById('signUpBtn').textContent='Create account';
+ document.getElementById('backToSignInBtn').classList.add('auth-hidden');
+ document.getElementById('finishSetupBtn').classList.add('auth-hidden');
  document.getElementById('recoveryPanel').classList.add('auth-hidden');
  authMsg('Sign in with your email and password. Your business name is not needed again.');
 }
@@ -120,6 +125,17 @@ async function saveNewPassword(){
  const {data}=await supa.auth.getSession();
  if(data.session) await enterApp(data.session.user);
 }
+async function completeBusinessSetup(){
+ const name=document.getElementById('authBusiness').value.trim();
+ if(!name){authMsg('Enter your business name to finish setup.');return}
+ const {data}=await supa.auth.getSession();
+ if(!data.session){authMsg('Please sign in first.');return}
+ currentUser=data.session.user;
+ const result=await createBusinessForUser(name);
+ if(result.error){authMsg('Business setup failed: '+result.error);return}
+ localStorage.removeItem('suken-beje-pending-business-name');
+ await enterApp(data.session.user);
+}
 async function createBusinessForUser(name){
  if(!name)return {error:'Business name is required only for first-time setup.'};
  const {data:b,error}=await supa.from('businesses').insert({name,created_by:currentUser.id,preferred_language:'en',currency_code:'ETB'}).select('id').single();
@@ -136,8 +152,13 @@ async function enterApp(user){
    const business=localStorage.getItem('suken-beje-pending-business-name')||'';
    if(!business){
      document.getElementById('authWrap').classList.remove('auth-hidden');
-     showSignUp();
-     authMsg('Your account is signed in, but business setup has not been completed. Enter your business name once to finish setup.');
+     document.getElementById('authBusinessField').classList.remove('auth-hidden');
+     document.getElementById('signInBtn').classList.add('auth-hidden');
+     document.getElementById('signUpBtn').classList.add('auth-hidden');
+     document.getElementById('forgotBtn').classList.add('auth-hidden');
+     document.getElementById('backToSignInBtn').classList.add('auth-hidden');
+     document.getElementById('finishSetupBtn').classList.remove('auth-hidden');
+     authMsg('Your account is signed in. Enter your business name once to finish setup.');
      return;
    }
    const result=await createBusinessForUser(business);
@@ -199,8 +220,6 @@ supa.auth.onAuthStateChange((event,session)=>{
    document.getElementById('forgotBtn').classList.add('auth-hidden');
    document.getElementById('authBusinessField').classList.add('auth-hidden');
    authMsg('Choose a new password for your account.');
- } else if(session && event==='SIGNED_IN'){
-   enterApp(session.user);
  }
 });
 supa.auth.getSession().then(({data})=>{if(data.session)enterApp(data.session.user)});
