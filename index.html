@@ -68,6 +68,7 @@ function showSignUp(){
  document.getElementById('signInBtn').classList.add('auth-hidden');
  document.getElementById('forgotBtn').classList.add('auth-hidden');
  document.getElementById('signUpBtn').textContent='Create business account';
+ document.getElementById('signUpBtn').onclick=signUp;
  document.getElementById('backToSignInBtn').classList.remove('auth-hidden');
  authMsg('Enter your business name once to create your workspace. It is not a password.');
 }
@@ -76,6 +77,7 @@ function showSignIn(){
  document.getElementById('signInBtn').classList.remove('auth-hidden');
  document.getElementById('forgotBtn').classList.remove('auth-hidden');
  document.getElementById('signUpBtn').textContent='Create account';
+ document.getElementById('signUpBtn').onclick=showSignUp;
  document.getElementById('backToSignInBtn').classList.add('auth-hidden');
  document.getElementById('finishSetupBtn').classList.add('auth-hidden');
  document.getElementById('recoveryPanel').classList.add('auth-hidden');
