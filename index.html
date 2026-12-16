@@ -99,7 +99,20 @@ async function signUp(){
  localStorage.setItem('suken-beje-pending-business-name',business);
  const {data,error}=await supa.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
  if(error){authMsg(error.message);authBusy(false);return}
- if(!data.session){authMsg('Account created. Check your email to confirm, then return and request a sign-in code. Your business name is saved in this browser.');authBusy(false);showSignIn();return}
+ if(!data.session){
+   pendingOtpEmail=email.toLowerCase();
+   document.getElementById('authBusinessField').classList.add('auth-hidden');
+   document.getElementById('authPasswordField').classList.add('auth-hidden');
+   document.getElementById('signUpBtn').classList.add('auth-hidden');
+   document.getElementById('backToSignInBtn').classList.add('auth-hidden');
+   document.getElementById('signInBtn').classList.add('auth-hidden');
+   document.getElementById('forgotBtn').classList.add('auth-hidden');
+   document.getElementById('otpField').classList.remove('auth-hidden');
+   document.getElementById('verifyOtpBtn').classList.remove('auth-hidden');
+   document.getElementById('sendOtpAgainBtn').classList.add('auth-hidden');
+   document.getElementById('authOtp').value='';
+   authMsg('Account created. Enter the six-digit code from the confirmation email now. Do not request a second code.');authBusy(false);return
+ }
  currentUser=data.session.user;
  const boot=await createBusinessForUser(business);
  authBusy(false);
@@ -146,6 +159,13 @@ async function verifySignInCode(){
    if(!result.data?.session||!result.data?.user){authMsg('The code was accepted but Supabase did not return a login session. Please sign in again.');return}
    pendingOtpEmail='';
    currentUser=result.data.user;
+   if(localStorage.getItem('suken-beje-pending-business-name')){
+     const pendingName=localStorage.getItem('suken-beje-pending-business-name');
+     authMsg('Email verified. Setting up your business…');
+     const setup=await createBusinessForUser(pendingName);
+     if(setup.error){authMsg('Email verified, but business setup needs attention: '+setup.error);return}
+     localStorage.removeItem('suken-beje-pending-business-name');
+   }
    authMsg('Code accepted. Loading your business…');
    await enterApp(result.data.user);
  }catch(e){
