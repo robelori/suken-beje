@@ -323,11 +323,22 @@ async function enterApp(user){
 }
 async function loadCloudProducts(){
  if(!activeBusinessId)return;
- try{if(!localStorage.getItem('suken-beje-local-before-cloud'))localStorage.setItem('suken-beje-local-before-cloud',JSON.stringify(db));}catch(e){}
- const {data,error}=await supa.from('products').select('*').eq('business_id',activeBusinessId).eq('is_active',true).order('created_at',{ascending:false});
- if(error){toast('Inventory cloud load failed: '+error.message);return}
- db.products=(data||[]).map(p=>({id:p.id,name:p.name,qty:Number(p.quantity),unit:p.unit||"pcs",low:Number(p.low_stock_threshold),cost:Number(p.cost_price),price:Number(p.selling_price)}));
- render();
+ let productStage='preparing local backup';
+ try{
+   try{if(!localStorage.getItem('suken-beje-local-before-cloud'))localStorage.setItem('suken-beje-local-before-cloud',JSON.stringify(db));}catch(e){}
+   productStage='building products request';
+   const request=supa.from('products').select('*').eq('business_id',activeBusinessId).eq('is_active',true).order('created_at',{ascending:false});
+   productStage='waiting for products response';
+   const {data,error}=await request;
+   if(error)throw new Error(error.message||String(error));
+   productStage='converting product records';
+   db.products=(data||[]).map(p=>({id:p.id,name:p.name,qty:Number(p.quantity),unit:p.unit||"pcs",low:Number(p.low_stock_threshold),cost:Number(p.cost_price),price:Number(p.selling_price)}));
+   productStage='drawing product list';
+   render();
+ }catch(e){
+   console.error('Suqen Beje product loading failed at:',productStage,e);
+   throw new Error(productStage+': '+(e?.message||String(e)));
+ }
 }
 async function signOut(){await supa.auth.signOut();currentUser=null;activeBusinessId=null;document.getElementById('authWrap').classList.remove('auth-hidden');showSignIn();authMsg('You are signed out. Sign in with your email and password.');}
 const KEY='suken-beje-v1';let db=load(),lang='en';
