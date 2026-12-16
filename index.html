@@ -10,41 +10,43 @@
 :root{--g:#15352d;--g2:#24634e;--bg:#f4f7f5;--line:#e3eae5;--muted:#77837d}
 *{box-sizing:border-box;touch-action:manipulation}html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{background:var(--bg);color:#19241f;font:15px system-ui,-apple-system,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}.app{width:100%;max-width:560px;margin:auto;min-height:100vh}.top{background:var(--g);color:white;padding:17px 16px 20px;border-radius:0 0 23px 23px}.head,.brand,.between{display:flex;align-items:center;justify-content:space-between}.brand{gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:#dff4e8;color:var(--g);display:grid;place-items:center;font-size:23px;font-weight:900}.brand small{display:block;color:#c4d8ce;font-size:10px}.lang{border:1px solid #557468;background:#24483d;color:white;padding:8px 10px;border-radius:11px}.welcome{margin-top:18px}.welcome small{color:#b8d0c3}.welcome h1{font-size:22px;margin:5px 0}.welcome p{font-size:12px;color:#c8d8d0;margin:0}main{padding:16px 14px}.screen{display:none}.screen.active{display:block}.heading{font-size:18px;font-weight:800;margin:4px 0 13px}.muted{font-size:12px;color:var(--muted)}.grid,.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0}.stat label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:21px;margin:6px 0 1px;overflow-wrap:anywhere}.green{color:var(--g2)}.amber{color:#a85f14}.actions{margin:17px 0 20px}.action,.primary{border:0;border-radius:13px;background:var(--g2);color:white;padding:13px;font-weight:750;text-align:left;min-width:0}.action.alt{background:white;color:var(--g);border:1px solid var(--line)}.action span{display:block;font-size:19px;margin-bottom:5px}.panel{margin-bottom:12px}.panel-title{font-weight:800;font-size:14px;margin-bottom:8px}.lineitem{display:flex;justify-content:space-between;gap:9px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.lineitem small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.amount{font-weight:800;white-space:nowrap}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:white;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:none;color:#839088;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0}.nav b{font-size:19px;font-weight:500}.nav.active{color:var(--g2);font-weight:800}input,select{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:white;padding:11px;font:16px system-ui,sans-serif;outline:none;touch-action:manipulation}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.primary{width:100%;text-align:center;margin-top:8px}.secondary{background:white;color:var(--g);border:1px solid var(--line)}.modal{display:none;position:fixed;inset:0;background:#061a1280;z-index:10;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:white;width:min(560px,100%);border-radius:21px 21px 0 0;padding:18px 17px calc(18px + env(safe-area-inset-bottom));max-height:91vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eff3f0;border-radius:50%;width:34px;height:34px;font-size:20px}.toast{display:none;position:fixed;z-index:20;bottom:90px;left:50%;transform:translateX(-50%);background:#183c31;color:white;padding:11px 15px;border-radius:30px;font-size:12px;max-width:90%;white-space:normal}.empty{color:var(--muted);font-size:12px;padding:12px 0}.pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#e5f4e9;color:#286346}.pill.low{background:#fff0d9;color:#94550d}@media(max-width:360px){main{padding-left:11px;padding-right:11px}.top{padding-left:13px;padding-right:13px}.stat{padding:10px}.stat strong{font-size:18px}.grid,.actions,.row{gap:7px}}@media(min-width:600px){body{padding-top:18px}.app{border-radius:22px;overflow:hidden;box-shadow:0 10px 45px #0002;min-height:calc(100vh - 36px)}.bottom{bottom:18px;border-radius:0 0 22px 22px}}
 
-.auth-wrap{position:fixed;inset:0;z-index:30;background:#f4f7f5;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
-.auth-card{width:min(440px,100%);background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 40px #17372d12}
-.auth-logo{width:52px;height:52px;border-radius:16px;background:#dff4e8;color:var(--g);display:grid;place-items:center;font-size:27px;font-weight:900;margin-bottom:14px}
-.auth-card h1{font-size:23px;margin:0 0 6px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.5}
-.auth-card .field{margin:13px 0}.auth-card button{cursor:pointer}
-.auth-message{font-size:12px;line-height:1.5;margin-top:12px;color:var(--g2);overflow-wrap:anywhere}
+.auth-wrap{position:fixed;inset:0;z-index:30;background:linear-gradient(145deg,#eef7f1 0%,#f8faf8 48%,#e8f1ec 100%);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.auth-card{width:min(460px,100%);background:#fff;border:1px solid #e1eae4;border-radius:28px;padding:30px 26px;box-shadow:0 24px 70px #153c2a18}
+.auth-logo{width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#e2f5e9,#ccebd8);color:#176b49;display:grid;place-items:center;font-size:30px;font-weight:900;margin-bottom:22px;box-shadow:inset 0 0 0 1px #c7e7d4}
+.auth-card h1{font-size:27px;letter-spacing:-.7px;margin:0 0 8px;color:#173b2c}.auth-card p{color:#718078;font-size:14px;line-height:1.65;margin:0 0 23px}
+.auth-card .field{margin:16px 0}.auth-card label{display:block;font-size:12px;font-weight:750;color:#344d40;margin-bottom:7px}.auth-card input{width:100%;min-height:50px;border:1px solid #dce6df;border-radius:13px;padding:0 14px;font:inherit;font-size:15px;background:#fbfdfb;outline:none;box-sizing:border-box}.auth-card input:focus{border-color:#2e8b61;box-shadow:0 0 0 3px #2e8b6118;background:#fff}.auth-card button{cursor:pointer;width:100%;min-height:49px;border-radius:13px;margin-top:10px;font-weight:750;font-size:14px;transition:transform .15s,opacity .15s}.auth-card button:active{transform:scale(.99)}.auth-card button:disabled{opacity:.55;cursor:wait}
+.auth-card button.primary{background:#176b49;color:white;border:1px solid #176b49;box-shadow:0 7px 16px #176b4920}.auth-card button.secondary{background:#f4f8f5;color:#245b40;border:1px solid #e0eae3;box-shadow:none}
+.auth-message{font-size:12px;line-height:1.6;margin-top:18px;padding:12px 13px;border-radius:12px;background:#f4f8f5;color:#41614f;overflow-wrap:anywhere;min-height:20px}
 .auth-hidden{display:none!important}
+@media(max-width:480px){.auth-wrap{padding:14px}.auth-card{padding:25px 20px;border-radius:23px}.auth-card h1{font-size:24px}}
 .account-strip{margin:0 0 12px;padding:10px 12px;background:#e8f3ed;border-radius:12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
 .account-strip button{border:0;background:transparent;color:#24634e;font-weight:800;padding:6px}
 </style>
 </head>
 <body>
 <div class="auth-wrap" id="authWrap"><div class="auth-card">
-<div class="auth-logo">ሱ</div><h1>Suken Beje · ሱቄን በእጄ</h1>
-<p>Create your business account or sign in. Your account and inventory will be stored securely in your Suken Beje cloud workspace.</p>
-<div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-<div class="field auth-hidden" id="authPasswordField"><label>Password (for creating your account)</label><input id="authPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
-<div class="field auth-hidden" id="otpField"><label>Six-digit email code</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit code"></div>
-<div class="field auth-hidden" id="authBusinessField"><label>Business name (only when creating your account)</label><input id="authBusiness" autocomplete="organization" placeholder="My shop"></div>
-<button class="primary" id="signInBtn" onclick="sendSignInCode()">Email me a sign-in code</button>
-<button class="primary auth-hidden" id="verifyOtpBtn" onclick="verifySignInCode()">Verify code & sign in</button>
-<button class="primary secondary auth-hidden" id="sendOtpAgainBtn" onclick="sendSignInCode()">Send another code</button>
-<button class="primary secondary" id="signUpBtn" onclick="showSignUp()">Create account</button>
-<button class="primary secondary auth-hidden" id="backToSignInBtn" onclick="showSignIn()">Already have an account? Sign in</button>
-<button class="primary secondary" id="forgotBtn" onclick="sendPasswordReset()" style="margin-top:8px">Forgot password?</button>
+<div class="auth-logo">ሱ</div>
+<h1 id="authTitle">Welcome back</h1>
+<p id="authSubtitle">Manage your shop with confidence. Sign in to continue to your Suken Beje workspace.</p>
+<div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field" id="authPasswordField"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+<div class="field auth-hidden" id="authBusinessField"><label for="authBusiness">Business name</label><input id="authBusiness" autocomplete="organization" placeholder="e.g. Abebe Mini Market"></div>
+<div class="field auth-hidden" id="otpField"><label for="authOtp">Email verification code</label><input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter the 6-digit code"></div>
+<button class="primary" id="signInBtn" onclick="signInWithPassword()">Sign in</button>
+<button class="primary auth-hidden" id="verifyOtpBtn" onclick="verifySignInCode()">Verify email & continue</button>
+<button class="primary auth-hidden" id="signUpBtn" onclick="showSignUp()">Create account</button>
+<button class="secondary auth-hidden" id="sendOtpAgainBtn" onclick="resendSignupCode()">Resend verification email</button>
+<button class="secondary" id="backToSignInBtn" onclick="showSignIn()">Already have an account? Sign in</button>
+<button class="secondary" id="forgotBtn" onclick="sendPasswordReset()">Forgot password?</button>
 <button class="primary auth-hidden" id="verifyRecoveryBtn" onclick="verifyRecoveryCode()">Verify recovery code</button>
 <button class="primary auth-hidden" id="finishSetupBtn" onclick="completeBusinessSetup()">Finish business setup</button>
-<div class="auth-message" id="authMessage" role="status">Sign in with your email and password. Your business name is only needed once, during setup.</div>
+<div class="auth-message" id="authMessage" role="status" aria-live="polite">Your business workspace is just one sign-in away.</div>
 <div id="recoveryPanel" class="auth-hidden">
-  <div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
-  <div class="field"><label>Confirm new password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter it again"></div>
+  <div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+  <div class="field"><label for="confirmNewPassword">Confirm new password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter it again"></div>
   <button class="primary" onclick="saveNewPassword()">Save new password</button>
 </div>
-</div></div>
-<div class="app">
+</div></div>div class="app">
 <header class="top"><div class="head"><div class="brand"><div class="logo">ሱ</div><div><b>ሱቄን በእጄ</b><small>SUKEN BEJE · BUSINESS APP</small></div></div><button class="lang" id="lang" onclick="toggleLang()">አማርኛ</button></div><div class="welcome"><small data-en="YOUR BUSINESS" data-am="የእርስዎ ንግድ">YOUR BUSINESS</small><h1 data-en="Welcome back 👋" data-am="እንኳን ደህና መጡ 👋">Welcome back 👋</h1><p id="businessName">My business · Ethiopia</p></div></header>
 <main>
 <div class="account-strip" id="accountStrip"><span>Connect your account</span></div>
@@ -68,59 +70,88 @@ let currentUser=null, activeBusinessId=null;
 function authMsg(s){document.getElementById('authMessage').textContent=s}
 function authBusy(v){['signInBtn','signUpBtn','forgotBtn','verifyOtpBtn','verifyRecoveryBtn','sendOtpAgainBtn'].forEach(id=>{const e=document.getElementById(id);if(e)e.disabled=v})}
 function showSignUp(){
+ document.getElementById('authTitle').textContent='Create your account';
+ document.getElementById('authSubtitle').textContent='Set up your business workspace. We will send a verification code to your email.';
  document.getElementById('authBusinessField').classList.remove('auth-hidden');
  document.getElementById('authPasswordField').classList.remove('auth-hidden');
  document.getElementById('authPassword').autocomplete='new-password';
+ document.querySelector('#authPasswordField label').textContent='Create a password';
  document.getElementById('signInBtn').classList.add('auth-hidden');
  document.getElementById('forgotBtn').classList.add('auth-hidden');
  document.getElementById('otpField').classList.add('auth-hidden');
  document.getElementById('verifyOtpBtn').classList.add('auth-hidden');
  document.getElementById('sendOtpAgainBtn').classList.add('auth-hidden');
+ document.getElementById('signUpBtn').classList.remove('auth-hidden');
  document.getElementById('signUpBtn').textContent='Create business account';
- document.getElementById('signUpBtn').onclick=signUp;
  document.getElementById('backToSignInBtn').classList.remove('auth-hidden');
- authMsg('Enter your email, choose a password, and add your business name.');
+ authMsg('Enter your email, a password of at least 8 characters, and your business name.');
 }
 function showSignIn(){
- ['authBusinessField','authPasswordField','otpField','verifyOtpBtn','sendOtpAgainBtn','verifyRecoveryBtn','recoveryPanel'].forEach(id=>document.getElementById(id).classList.add('auth-hidden'));
+ ['authBusinessField','otpField','verifyOtpBtn','sendOtpAgainBtn','verifyRecoveryBtn','recoveryPanel','signUpBtn'].forEach(id=>document.getElementById(id).classList.add('auth-hidden'));
+ document.getElementById('authPasswordField').classList.remove('auth-hidden');
  document.getElementById('signInBtn').classList.remove('auth-hidden');
  document.getElementById('forgotBtn').classList.remove('auth-hidden');
- document.getElementById('signUpBtn').textContent='Create account';
- document.getElementById('signUpBtn').onclick=showSignUp;
  document.getElementById('backToSignInBtn').classList.add('auth-hidden');
  document.getElementById('finishSetupBtn').classList.add('auth-hidden');
- document.getElementById('authPassword').value='';
- authMsg('Enter your email and tap “Email me a sign-in code”. No password needed.');
+ document.getElementById('authTitle').textContent='Welcome back';
+ document.getElementById('authSubtitle').textContent='Manage your shop with confidence. Sign in to continue to your Suken Beje workspace.';
+ document.querySelector('#authPasswordField label').textContent='Password';
+ document.getElementById('authPassword').autocomplete='current-password';
+ authMsg('Enter your email and password to sign in.');
+}
+async function signInWithPassword(){
+ const email=document.getElementById('authEmail').value.trim().toLowerCase(),password=document.getElementById('authPassword').value;
+ if(!email||!password){authMsg('Enter your email address and password.');return}
+ authBusy(true);authMsg('Signing in securely…');
+ try{
+   const {data,error}=await supa.auth.signInWithPassword({email,password});
+   if(error){authMsg(error.message);return}
+   currentUser=data.user;
+   await enterApp(data.user);
+ }catch(e){authMsg('Sign-in failed: '+(e?.message||String(e)))}
+ finally{authBusy(false)}
 }
 async function signUp(){
- const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
- if(!email||password.length<8||!business){authMsg('Enter your email, a password of at least 8 characters, and your business name.');return}
+ const email=document.getElementById('authEmail').value.trim().toLowerCase(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
+ if(!email||password.length<8||!business){authMsg('Enter a valid email, a password of at least 8 characters, and your business name.');return}
  authBusy(true);authMsg('Creating your account…');
  localStorage.setItem('suken-beje-pending-business-name',business);
- const {data,error}=await supa.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
- if(error){authMsg(error.message);authBusy(false);return}
- if(!data.session){
-   pendingOtpEmail=email.toLowerCase();
+ try{
+   const {data,error}=await supa.auth.signUp({email,password});
+   if(error){authMsg(error.message);return}
+   if(data.session){
+     currentUser=data.session.user;
+     const setup=await createBusinessForUser(business);
+     if(setup.error){authMsg('Account created, but business setup needs attention: '+setup.error);return}
+     localStorage.removeItem('suken-beje-pending-business-name');
+     await enterApp(data.session.user);return;
+   }
+   pendingOtpEmail=email;
    document.getElementById('authBusinessField').classList.add('auth-hidden');
    document.getElementById('authPasswordField').classList.add('auth-hidden');
    document.getElementById('signUpBtn').classList.add('auth-hidden');
    document.getElementById('backToSignInBtn').classList.add('auth-hidden');
-   document.getElementById('signInBtn').classList.add('auth-hidden');
-   document.getElementById('forgotBtn').classList.add('auth-hidden');
    document.getElementById('otpField').classList.remove('auth-hidden');
    document.getElementById('verifyOtpBtn').classList.remove('auth-hidden');
-   document.getElementById('sendOtpAgainBtn').classList.add('auth-hidden');
+   document.getElementById('sendOtpAgainBtn').classList.remove('auth-hidden');
    document.getElementById('authOtp').value='';
-   authMsg('Account created. Enter the six-digit code from the confirmation email now. Do not request a second code.');authBusy(false);return
- }
- currentUser=data.session.user;
- const boot=await createBusinessForUser(business);
- authBusy(false);
- if(boot.error){authMsg('Your account was created, but business setup needs attention: '+boot.error);return}
- localStorage.removeItem('suken-beje-pending-business-name');
- await enterApp(data.session.user);
+   authMsg('Your account is created. Check your inbox and spam folder for the six-digit verification code.');
+ }catch(e){authMsg('Could not create account: '+(e?.message||String(e)))}
+ finally{authBusy(false)}
 }
 let pendingOtpEmail='',otpRequestInFlight=false;
+async function resendSignupCode(){
+ const email=pendingOtpEmail||document.getElementById('authEmail').value.trim().toLowerCase();
+ if(!email){authMsg('Enter your email address first.');return}
+ authBusy(true);authMsg('Requesting a fresh verification email…');
+ try{
+   const {error}=await supa.auth.resend({type:'signup',email});
+   if(error){authMsg('Could not resend verification email: '+error.message);return}
+   pendingOtpEmail=email;document.getElementById('authOtp').value='';
+   authMsg('A new verification email was requested. Use only the newest six-digit code.');
+ }catch(e){authMsg('Could not resend email: '+(e?.message||String(e)))}
+ finally{authBusy(false)}
+}
 async function sendSignInCode(){
  const email=document.getElementById('authEmail').value.trim().toLowerCase();
  if(!email){authMsg('Enter your account email first.');return}
@@ -150,7 +181,7 @@ async function verifySignInCode(){
  if(email!==pendingOtpEmail){authMsg('This code was sent to '+pendingOtpEmail+'. Restore that email address or request a new code.');return}
  authBusy(true);authMsg('Checking the latest code for '+email+'…');
  try{
-   const result=await supa.auth.verifyOtp({email,token,type:'email'});
+   const result=await supa.auth.verifyOtp({email,token,type:'signup'});
    if(result.error){
      const m=result.error.message||'Verification failed';
      authMsg('Supabase rejected this code: '+m+'. A code can be used once and a newer request invalidates older codes. If this was the only code requested, the email template or Supabase OTP settings need checking.');
