@@ -327,7 +327,7 @@ async function signOut(){await supa.auth.signOut();currentUser=null;activeBusine
 const KEY='suken-beje-v1';let db=load(),lang='en';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],customers:[],transactions:[],business:'My business'}}catch(e){return{products:[],customers:[],transactions:[],business:'My business'}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function money(n){return Number(n||0).toLocaleString(lang==='am'?'am-ET':'en-ET',{maximumFractionDigits:3})}
+function money(n){const value=Number(n||0);return (Number.isFinite(value)?value:0).toLocaleString('en-US',{maximumFractionDigits:3})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.id===id));render()}
 function openModal(id){if(id==='saleModal')fillSaleOptions();document.getElementById(id).classList.add('open')}
