@@ -257,9 +257,14 @@ async function completeBusinessSetup(){
 }
 async function createBusinessForUser(name){
  if(!name)return {error:'Business name is required only for first-time setup.'};
- const {data:b,error}=await supa.from('businesses').insert({name,created_by:currentUser.id,preferred_language:'en',currency_code:'ETB'}).select('id').single();
+ const {data:authData,error:authError}=await supa.auth.getUser();
+ if(authError)return {error:'Could not verify your signed-in account: '+authError.message};
+ const verifiedUser=authData?.user;
+ if(!verifiedUser?.id)return {error:'No verified Supabase user was found. Please sign in again.'};
+ currentUser=verifiedUser;
+ const {data:b,error}=await supa.from('businesses').insert({name,created_by:verifiedUser.id,preferred_language:'en',currency_code:'ETB'}).select('id').single();
  if(error)return {error:error.message};
- const {error:memberErr}=await supa.from('business_members').insert({business_id:b.id,user_id:currentUser.id,role:'owner'});
+ const {error:memberErr}=await supa.from('business_members').insert({business_id:b.id,user_id:verifiedUser.id,role:'owner'});
  if(memberErr)return {error:memberErr.message};
  activeBusinessId=b.id;return {error:null};
 }
