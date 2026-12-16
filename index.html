@@ -9,11 +9,33 @@
 <style>
 :root{--g:#15352d;--g2:#24634e;--bg:#f4f7f5;--line:#e3eae5;--muted:#77837d}
 *{box-sizing:border-box;touch-action:manipulation}html,body{margin:0;width:100%;min-height:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{background:var(--bg);color:#19241f;font:15px system-ui,-apple-system,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}.app{width:100%;max-width:560px;margin:auto;min-height:100vh}.top{background:var(--g);color:white;padding:17px 16px 20px;border-radius:0 0 23px 23px}.head,.brand,.between{display:flex;align-items:center;justify-content:space-between}.brand{gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:#dff4e8;color:var(--g);display:grid;place-items:center;font-size:23px;font-weight:900}.brand small{display:block;color:#c4d8ce;font-size:10px}.lang{border:1px solid #557468;background:#24483d;color:white;padding:8px 10px;border-radius:11px}.welcome{margin-top:18px}.welcome small{color:#b8d0c3}.welcome h1{font-size:22px;margin:5px 0}.welcome p{font-size:12px;color:#c8d8d0;margin:0}main{padding:16px 14px}.screen{display:none}.screen.active{display:block}.heading{font-size:18px;font-weight:800;margin:4px 0 13px}.muted{font-size:12px;color:var(--muted)}.grid,.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0}.stat label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:21px;margin:6px 0 1px;overflow-wrap:anywhere}.green{color:var(--g2)}.amber{color:#a85f14}.actions{margin:17px 0 20px}.action,.primary{border:0;border-radius:13px;background:var(--g2);color:white;padding:13px;font-weight:750;text-align:left;min-width:0}.action.alt{background:white;color:var(--g);border:1px solid var(--line)}.action span{display:block;font-size:19px;margin-bottom:5px}.panel{margin-bottom:12px}.panel-title{font-weight:800;font-size:14px;margin-bottom:8px}.lineitem{display:flex;justify-content:space-between;gap:9px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.lineitem small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.amount{font-weight:800;white-space:nowrap}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:white;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:none;color:#839088;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0}.nav b{font-size:19px;font-weight:500}.nav.active{color:var(--g2);font-weight:800}input,select{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:white;padding:11px;font:16px system-ui,sans-serif;outline:none;touch-action:manipulation}.field{margin:11px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:5px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.primary{width:100%;text-align:center;margin-top:8px}.secondary{background:white;color:var(--g);border:1px solid var(--line)}.modal{display:none;position:fixed;inset:0;background:#061a1280;z-index:10;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:white;width:min(560px,100%);border-radius:21px 21px 0 0;padding:18px 17px calc(18px + env(safe-area-inset-bottom));max-height:91vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eff3f0;border-radius:50%;width:34px;height:34px;font-size:20px}.toast{display:none;position:fixed;z-index:20;bottom:90px;left:50%;transform:translateX(-50%);background:#183c31;color:white;padding:11px 15px;border-radius:30px;font-size:12px;max-width:90%;white-space:normal}.empty{color:var(--muted);font-size:12px;padding:12px 0}.pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#e5f4e9;color:#286346}.pill.low{background:#fff0d9;color:#94550d}@media(max-width:360px){main{padding-left:11px;padding-right:11px}.top{padding-left:13px;padding-right:13px}.stat{padding:10px}.stat strong{font-size:18px}.grid,.actions,.row{gap:7px}}@media(min-width:600px){body{padding-top:18px}.app{border-radius:22px;overflow:hidden;box-shadow:0 10px 45px #0002;min-height:calc(100vh - 36px)}.bottom{bottom:18px;border-radius:0 0 22px 22px}}
+
+.auth-wrap{position:fixed;inset:0;z-index:30;background:#f4f7f5;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.auth-card{width:min(440px,100%);background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 40px #17372d12}
+.auth-logo{width:52px;height:52px;border-radius:16px;background:#dff4e8;color:var(--g);display:grid;place-items:center;font-size:27px;font-weight:900;margin-bottom:14px}
+.auth-card h1{font-size:23px;margin:0 0 6px}.auth-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.auth-card .field{margin:13px 0}.auth-card button{cursor:pointer}
+.auth-message{font-size:12px;line-height:1.5;margin-top:12px;color:var(--g2);overflow-wrap:anywhere}
+.auth-hidden{display:none!important}
+.account-strip{margin:0 0 12px;padding:10px 12px;background:#e8f3ed;border-radius:12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;overflow-wrap:anywhere}
+.account-strip button{border:0;background:transparent;color:#24634e;font-weight:800;padding:6px}
 </style>
 </head>
-<body><div class="app">
+<body>
+<div class="auth-wrap" id="authWrap"><div class="auth-card">
+<div class="auth-logo">ሱ</div><h1>Suken Beje · ሱቄን በእጄ</h1>
+<p>Create your business account or sign in. Your account and inventory will be stored securely in your Suken Beje cloud workspace.</p>
+<div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<div class="field" id="authBusinessField"><label>Business name (for new accounts)</label><input id="authBusiness" autocomplete="organization" placeholder="My shop"></div>
+<button class="primary" id="signInBtn" onclick="signIn()">Sign in</button>
+<button class="primary secondary" id="signUpBtn" onclick="signUp()">Create account</button>
+<div class="auth-message" id="authMessage" role="status">Use an email address you can access. Email confirmation may be required.</div>
+</div></div>
+<div class="app">
 <header class="top"><div class="head"><div class="brand"><div class="logo">ሱ</div><div><b>ሱቄን በእጄ</b><small>SUKEN BEJE · BUSINESS APP</small></div></div><button class="lang" id="lang" onclick="toggleLang()">አማርኛ</button></div><div class="welcome"><small data-en="YOUR BUSINESS" data-am="የእርስዎ ንግድ">YOUR BUSINESS</small><h1 data-en="Welcome back 👋" data-am="እንኳን ደህና መጡ 👋">Welcome back 👋</h1><p id="businessName">My business · Ethiopia</p></div></header>
 <main>
+<div class="account-strip" id="accountStrip"><span>Connect your account</span></div>
 <section class="screen active" id="home"><div class="between"><div class="heading" data-en="Business overview" data-am="የንግድ አጠቃላይ እይታ">Business overview</div><span class="muted">All time</span></div><div class="grid"><div class="stat"><label>Sales</label><strong id="totalSales">0</strong><span class="muted">ETB</span></div><div class="stat"><label>Estimated profit</label><strong id="profit" class="green">0</strong><span class="muted">ETB</span></div><div class="stat"><label>Low stock</label><strong id="lowStock" class="amber">0</strong><span class="muted">Products to check</span></div><div class="stat"><label>Customer balances</label><strong id="debts">0</strong><span class="muted">ETB</span></div></div><div class="heading" style="margin-top:20px">Quick actions</div><div class="actions"><button class="action" onclick="openModal('saleModal')"><span>＋</span>Record sale</button><button class="action alt" onclick="openModal('productModal')"><span>▦</span>Add product</button><button class="action alt" onclick="go('inventory')"><span>▤</span>Inventory</button><button class="action alt" onclick="openModal('expenseModal')"><span>−</span>Add expense</button></div><div class="panel"><div class="panel-title">Recent transactions</div><div id="recent" class="empty">No transactions yet.</div></div></section>
 <section class="screen" id="inventory"><div class="heading">Inventory</div><input id="productSearch" placeholder="Search products…" oninput="render()"><div class="panel" style="margin-top:12px"><div class="panel-title">Products</div><div id="products"></div></div><button class="primary" onclick="openModal('productModal')">＋ Add product</button></section>
 <section class="screen" id="sales"><div class="heading">Sales & expenses</div><div class="panel"><div class="panel-title">Transactions</div><div id="transactions" class="empty">No transactions yet.</div></div><button class="primary" onclick="openModal('saleModal')">＋ Record sale</button><button class="primary secondary" onclick="openModal('expenseModal')">＋ Add expense</button></section>
@@ -26,7 +48,70 @@
 <div class="modal" id="expenseModal"><div class="sheet"><div class="sheethead"><h3>Add expense</h3><button class="close" onclick="closeModal('expenseModal')">×</button></div><div class="field"><label>Description</label><input id="eName"></div><div class="field"><label>Amount (ETB)</label><input id="eAmount" type="number" min="0"></div><button class="primary" onclick="addExpense()">Save expense</button></div></div>
 <div class="modal" id="customerModal"><div class="sheet"><div class="sheethead"><h3>Add customer</h3><button class="close" onclick="closeModal('customerModal')">×</button></div><div class="field"><label>Customer name</label><input id="cName"></div><div class="field"><label>Phone (optional)</label><input id="cPhone" inputmode="tel"></div><button class="primary" onclick="addCustomer()">Save customer</button></div></div>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script>
+const supa = window.supabase.createClient(window.SUKEN_BEJE_SUPABASE.url, window.SUKEN_BEJE_SUPABASE.publishableKey);
+let currentUser=null, activeBusinessId=null;
+function authMsg(s){document.getElementById('authMessage').textContent=s}
+function authBusy(v){document.getElementById('signInBtn').disabled=v;document.getElementById('signUpBtn').disabled=v}
+async function signUp(){
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
+ if(!email||password.length<6||!business){authMsg('Enter your email, a password of at least 6 characters, and your business name.');return}
+ authBusy(true);authMsg('Creating your account…');
+ const {data,error}=await supa.auth.signUp({email,password});
+ if(error){authMsg(error.message);authBusy(false);return}
+ if(!data.session){authMsg('Account created. Check your email for the confirmation link, then return here and sign in.');authBusy(false);return}
+ const boot=await createBusinessForUser(business);
+ authBusy(false);
+ if(boot.error){authMsg('Your account was created, but business setup needs attention: '+boot.error);return}
+ await enterApp(data.session.user);
+}
+async function signIn(){
+ const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;
+ if(!email||!password){authMsg('Enter your email and password.');return}
+ authBusy(true);authMsg('Signing in…');
+ const {data,error}=await supa.auth.signInWithPassword({email,password});
+ authBusy(false);
+ if(error){authMsg(error.message);return}
+ await enterApp(data.user);
+}
+async function createBusinessForUser(name){
+ const {data:owned,error:findErr}=await supa.from('businesses').select('id').eq('created_by',currentUser.id).limit(1);
+ if(findErr)return {error:findErr.message};
+ if(owned&&owned.length){activeBusinessId=owned[0].id;return {error:null}}
+ const {data:b,error}=await supa.from('businesses').insert({name,created_by:currentUser.id,preferred_language:'en',currency_code:'ETB'}).select('id').single();
+ if(error)return {error:error.message};
+ const {error:memberErr}=await supa.from('business_members').insert({business_id:b.id,user_id:currentUser.id,role:'owner'});
+ if(memberErr)return {error:memberErr.message};
+ activeBusinessId=b.id;return {error:null};
+}
+async function enterApp(user){
+ currentUser=user;
+ document.getElementById('authWrap').classList.add('auth-hidden');
+ const {data:members,error}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
+ if(error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Could not load your business: '+error.message);return}
+ if(!members||!members.length){
+   const business=document.getElementById('authBusiness').value.trim()||'My business';
+   const result=await createBusinessForUser(business);
+   if(result.error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Business setup failed: '+result.error);return}
+ }else{
+   activeBusinessId=members[0].business_id;
+   if(members[0].businesses?.name){db.business=members[0].businesses.name}
+ }
+ document.getElementById('businessName').textContent=db.business;
+ await loadCloudProducts();
+ const strip=document.getElementById('accountStrip');if(strip)strip.innerHTML='<span>Signed in: '+esc(user.email||'')+'</span><button onclick="signOut()">Sign out</button>';
+ render();
+}
+async function loadCloudProducts(){
+ if(!activeBusinessId)return;
+ const {data,error}=await supa.from('products').select('*').eq('business_id',activeBusinessId).eq('is_active',true).order('created_at',{ascending:false});
+ if(error){toast('Inventory cloud load failed: '+error.message);return}
+ db.products=(data||[]).map(p=>({id:p.id,name:p.name,qty:Number(p.quantity),low:Number(p.low_stock_threshold),cost:Number(p.cost_price),price:Number(p.selling_price)}));
+ render();
+}
+async function signOut(){await supa.auth.signOut();currentUser=null;activeBusinessId=null;document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('You are signed out. Sign in to continue.')}
 const KEY='suken-beje-v1';let db=load(),lang='en';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],customers:[],transactions:[],business:'My business'}}catch(e){return{products:[],customers:[],transactions:[],business:'My business'}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
@@ -36,13 +121,13 @@ function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remo
 function openModal(id){if(id==='saleModal')fillSaleOptions();document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
-function addProduct(){let name=pName.value.trim(),qty=Number(pQty.value),low=Number(pLow.value),cost=Number(pCost.value),price=Number(pPrice.value);if(!name||pQty.value===''||qty<0||cost<0||price<=0){toast('Complete product details.');return}db.products.push({id:crypto.randomUUID(),name,qty,low,cost,price});['pName','pQty','pCost','pPrice'].forEach(id=>document.getElementById(id).value='');closeModal('productModal');save();toast('Product saved.')}
+async function addProduct(){let name=pName.value.trim(),qty=Number(pQty.value),low=Number(pLow.value),cost=Number(pCost.value),price=Number(pPrice.value);if(!name||pQty.value===''||qty<0||cost<0||price<=0){toast('Complete product details.');return}if(!activeBusinessId){toast('Sign in first.');return}const {data,error}=await supa.from('products').insert({business_id:activeBusinessId,name,quantity:qty,low_stock_threshold:low,cost_price:cost,selling_price:price}).select('*').single();if(error){toast('Could not save product: '+error.message);return}db.products.unshift({id:data.id,name,qty,low,cost,price});['pName','pQty','pCost','pPrice'].forEach(id=>document.getElementById(id).value='');closeModal('productModal');render();toast('Product saved to cloud.')}
 function addCustomer(){let name=cName.value.trim();if(!name){toast('Enter customer name.');return}db.customers.push({id:crypto.randomUUID(),name,phone:cPhone.value.trim(),balance:0});cName.value='';cPhone.value='';closeModal('customerModal');save();toast('Customer saved.')}
 function fillSaleOptions(){sProduct.innerHTML=db.products.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+p.qty+' in stock · ETB '+money(p.price)+'</option>').join('');sCustomer.innerHTML='<option value="">Choose customer</option>'+db.customers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')}
 function recordSale(){let p=db.products.find(x=>x.id===sProduct.value),qty=Number(sQty.value),pay=sPay.value,c=db.customers.find(x=>x.id===sCustomer.value);if(!p||qty<1||qty>p.qty){toast('Check product and available quantity.');return}if(pay==='credit'&&!c){toast('Choose a customer for credit.');return}let total=qty*p.price,profit=qty*(p.price-p.cost);p.qty-=qty;if(pay==='credit')c.balance+=total;db.transactions.unshift({id:crypto.randomUUID(),type:'sale',description:p.name+' × '+qty,amount:total,profit,payment:pay,customerId:c?.id||null,date:new Date().toISOString()});closeModal('saleModal');save();toast('Sale recorded; stock updated.')}
 function addExpense(){let name=eName.value.trim(),amount=Number(eAmount.value);if(!name||amount<=0){toast('Enter description and amount.');return}db.transactions.unshift({id:crypto.randomUUID(),type:'expense',description:name,amount,date:new Date().toISOString()});eName.value='';eAmount.value='';closeModal('expenseModal');save();toast('Expense recorded.')}
 function repay(id){let c=db.customers.find(x=>x.id===id);if(!c||c.balance<=0)return;let v=prompt('Repayment amount (ETB). Balance: '+money(c.balance)),n=Number(v);if(!v||!Number.isFinite(n)||n<=0||n>c.balance){toast('Enter a valid amount.');return}c.balance-=n;db.transactions.unshift({id:crypto.randomUUID(),type:'repayment',description:'Repayment · '+c.name,amount:n,customerId:id,date:new Date().toISOString()});save();toast('Repayment recorded.')}
-function removeProduct(id){if(!confirm('Remove this product?'))return;db.products=db.products.filter(p=>p.id!==id);save()}
+async function removeProduct(id){if(!confirm('Remove this product?'))return;const {error}=await supa.from('products').update({is_active:false}).eq('id',id).eq('business_id',activeBusinessId);if(error){toast('Could not remove product: '+error.message);return}db.products=db.products.filter(p=>p.id!==id);render();toast('Product removed.')}
 function txHtml(t){let sign=t.type==='expense'?'−':'+',cls=t.type==='expense'?'red':'green';return '<div class="lineitem"><div><b>'+esc(t.description)+'</b><small>'+t.type+' · '+new Date(t.date).toLocaleString()+'</small></div><div class="amount '+cls+'">'+sign+money(t.amount)+' ETB</div></div>'}
 function render(){let sales=db.transactions.filter(t=>t.type==='sale').reduce((a,t)=>a+t.amount,0),profit=db.transactions.filter(t=>t.type==='sale').reduce((a,t)=>a+(t.profit||0),0),expenses=db.transactions.filter(t=>t.type==='expense').reduce((a,t)=>a+t.amount,0);totalSales.textContent=money(sales);document.getElementById('profit').textContent=money(profit-expenses);lowStock.textContent=db.products.filter(p=>p.qty<=p.low).length;debts.textContent=money(db.customers.reduce((a,c)=>a+c.balance,0));businessName.textContent=db.business;let recent=db.transactions.slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(txHtml).join(''):'<div class="empty">No transactions yet.</div>';let q=(document.getElementById('productSearch')?.value||'').toLowerCase(),list=db.products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById('products').innerHTML=list.length?list.map(p=>'<div class="lineitem"><div><b>'+esc(p.name)+'</b><small>Cost '+money(p.cost)+' · Sell '+money(p.price)+' ETB</small></div><div style="text-align:right"><b>'+p.qty+'</b><div class="pill '+(p.qty<=p.low?'low':'')+'">'+(p.qty<=p.low?'Low stock':'In stock')+'</div><button onclick="removeProduct(\''+p.id+'\')" style="border:0;background:none;color:#a33;font-size:10px;padding:5px 0">Remove</button></div></div>').join(''):'<div class="empty">No products yet.</div>';document.getElementById('transactions').innerHTML=db.transactions.length?db.transactions.map(txHtml).join(''):'<div class="empty">No transactions yet.</div>';document.getElementById('customerList').innerHTML=db.customers.length?db.customers.map(c=>'<div class="lineitem"><div><b>'+esc(c.name)+'</b><small>'+esc(c.phone||'')+'</small></div><div style="text-align:right"><b>'+money(c.balance)+' ETB</b>'+(c.balance>0?'<div><button onclick="repay(\''+c.id+'\')" style="border:0;background:none;color:#24634e;font-weight:800;font-size:11px">Record repayment</button></div>':'')+'</div></div>').join(''):'<div class="empty">No customers yet.</div>';businessInput.value=db.business}
 function saveBusiness(){db.business=businessInput.value.trim()||'My business';save();toast('Business name saved.')}
@@ -51,4 +136,5 @@ function clearData(){if(!confirm('Delete data stored in this browser? Export a b
 function toggleLang(){lang=lang==='en'?'am':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('lang').textContent=lang==='en'?'አማርኛ':'English'}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 render();
+supa.auth.getSession().then(({data})=>{if(data.session)enterApp(data.session.user)});
 </script></div></body></html>
