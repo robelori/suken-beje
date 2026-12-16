@@ -1,4 +1,4 @@
-// Supabase browser configuration for Suken Beje.
+// Supabase browser configuration for Suqen Beje.
 // The publishable key is designed for client-side use; database access must be protected by RLS.
 window.SUKEN_BEJE_SUPABASE = {
   url: "https://smegftxnvpcwsxummyxd.supabase.co",
