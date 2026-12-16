@@ -27,10 +27,16 @@
 <p>Create your business account or sign in. Your account and inventory will be stored securely in your Suken Beje cloud workspace.</p>
 <div class="field"><label>Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
 <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
-<div class="field" id="authBusinessField"><label>Business name (for new accounts)</label><input id="authBusiness" autocomplete="organization" placeholder="My shop"></div>
+<div class="field auth-hidden" id="authBusinessField"><label>Business name (only when creating your account)</label><input id="authBusiness" autocomplete="organization" placeholder="My shop"></div>
 <button class="primary" id="signInBtn" onclick="signIn()">Sign in</button>
-<button class="primary secondary" id="signUpBtn" onclick="signUp()">Create account</button>
-<div class="auth-message" id="authMessage" role="status">Use an email address you can access. Email confirmation may be required.</div>
+<button class="primary secondary" id="signUpBtn" onclick="showSignUp()">Create account</button>
+<button class="primary secondary" id="forgotBtn" onclick="sendPasswordReset()" style="margin-top:8px">Forgot password?</button>
+<div class="auth-message" id="authMessage" role="status">Sign in with your email and password. Your business name is only needed once, during setup.</div>
+<div id="recoveryPanel" class="auth-hidden">
+  <div class="field"><label>New password</label><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div>
+  <div class="field"><label>Confirm new password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter it again"></div>
+  <button class="primary" onclick="saveNewPassword()">Save new password</button>
+</div>
 </div></div>
 <div class="app">
 <header class="top"><div class="head"><div class="brand"><div class="logo">ሱ</div><div><b>ሱቄን በእጄ</b><small>SUKEN BEJE · BUSINESS APP</small></div></div><button class="lang" id="lang" onclick="toggleLang()">አማርኛ</button></div><div class="welcome"><small data-en="YOUR BUSINESS" data-am="የእርስዎ ንግድ">YOUR BUSINESS</small><h1 data-en="Welcome back 👋" data-am="እንኳን ደህና መጡ 👋">Welcome back 👋</h1><p id="businessName">My business · Ethiopia</p></div></header>
@@ -54,19 +60,35 @@
 const supa = window.supabase.createClient(window.SUKEN_BEJE_SUPABASE.url, window.SUKEN_BEJE_SUPABASE.publishableKey);
 let currentUser=null, activeBusinessId=null;
 function authMsg(s){document.getElementById('authMessage').textContent=s}
-function authBusy(v){document.getElementById('signInBtn').disabled=v;document.getElementById('signUpBtn').disabled=v}
+function authBusy(v){document.getElementById('signInBtn').disabled=v;document.getElementById('signUpBtn').disabled=v;document.getElementById('forgotBtn').disabled=v}
+function showSignUp(){
+ document.getElementById('authBusinessField').classList.remove('auth-hidden');
+ document.getElementById('signInBtn').classList.add('auth-hidden');
+ document.getElementById('forgotBtn').classList.add('auth-hidden');
+ document.getElementById('signUpBtn').textContent='Create business account';
+ authMsg('Enter your business name once to create your workspace. It is not a password.');
+}
+function showSignIn(){
+ document.getElementById('authBusinessField').classList.add('auth-hidden');
+ document.getElementById('signInBtn').classList.remove('auth-hidden');
+ document.getElementById('forgotBtn').classList.remove('auth-hidden');
+ document.getElementById('signUpBtn').textContent='Create account';
+ document.getElementById('recoveryPanel').classList.add('auth-hidden');
+ authMsg('Sign in with your email and password. Your business name is not needed again.');
+}
 async function signUp(){
  const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
- if(!email||password.length<6||!business){authMsg('Enter your email, a password of at least 6 characters, and your business name.');return}
+ if(!email||password.length<8||!business){authMsg('Enter your email, a password of at least 8 characters, and your business name.');return}
  authBusy(true);authMsg('Creating your account…');
  localStorage.setItem('suken-beje-pending-business-name',business);
  const {data,error}=await supa.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
- if(error){localStorage.removeItem('suken-beje-pending-business-name');authMsg(error.message);authBusy(false);return}
- if(!data.session){authMsg('Account created. Check your email for the confirmation link. Your business name is saved; after confirming, return here and sign in with the same email and password.');authBusy(false);return}
+ if(error){authMsg(error.message);authBusy(false);return}
+ if(!data.session){authMsg('Account created. If email confirmation is enabled, check your inbox. Then return here and sign in with the same email and password. Your business name is saved in this browser.');authBusy(false);showSignIn();return}
  currentUser=data.session.user;
  const boot=await createBusinessForUser(business);
  authBusy(false);
  if(boot.error){authMsg('Your account was created, but business setup needs attention: '+boot.error);return}
+ localStorage.removeItem('suken-beje-pending-business-name');
  await enterApp(data.session.user);
 }
 async function signIn(){
@@ -75,13 +97,31 @@ async function signIn(){
  authBusy(true);authMsg('Signing in…');
  const {data,error}=await supa.auth.signInWithPassword({email,password});
  authBusy(false);
- if(error){authMsg(error.message);return}
+ if(error){authMsg(error.message+' If you do not know your password, use Forgot password.');return}
  await enterApp(data.user);
 }
+async function sendPasswordReset(){
+ const email=document.getElementById('authEmail').value.trim();
+ if(!email){authMsg('Enter your account email first, then tap Forgot password.');return}
+ authBusy(true);authMsg('Requesting password reset…');
+ const {error}=await supa.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ authBusy(false);
+ if(error){authMsg('Could not request password reset: '+error.message);return}
+ authMsg('If Supabase email delivery is configured, a reset link will arrive at '+email+'. Check spam too. Open the link in this same browser.');
+}
+async function saveNewPassword(){
+ const p=document.getElementById('newPassword').value,c=document.getElementById('confirmNewPassword').value;
+ if(p.length<8){authMsg('Choose a password with at least 8 characters.');return}
+ if(p!==c){authMsg('The two passwords do not match.');return}
+ const {error}=await supa.auth.updateUser({password:p});
+ if(error){authMsg('Password update failed: '+error.message);return}
+ document.getElementById('recoveryPanel').classList.add('auth-hidden');
+ authMsg('Password updated. You are signed in; opening your business…');
+ const {data}=await supa.auth.getSession();
+ if(data.session) await enterApp(data.session.user);
+}
 async function createBusinessForUser(name){
- const {data:owned,error:findErr}=await supa.from('businesses').select('id').eq('created_by',currentUser.id).limit(1);
- if(findErr)return {error:findErr.message};
- if(owned&&owned.length){activeBusinessId=owned[0].id;return {error:null}}
+ if(!name)return {error:'Business name is required only for first-time setup.'};
  const {data:b,error}=await supa.from('businesses').insert({name,created_by:currentUser.id,preferred_language:'en',currency_code:'ETB'}).select('id').single();
  if(error)return {error:error.message};
  const {error:memberErr}=await supa.from('business_members').insert({business_id:b.id,user_id:currentUser.id,role:'owner'});
@@ -90,21 +130,29 @@ async function createBusinessForUser(name){
 }
 async function enterApp(user){
  currentUser=user;
- document.getElementById('authWrap').classList.add('auth-hidden');
  const {data:members,error}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
  if(error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Could not load your business: '+error.message);return}
  if(!members||!members.length){
-   const business=localStorage.getItem('suken-beje-pending-business-name')||document.getElementById('authBusiness').value.trim();
-   if(!business){document.getElementById('authWrap').classList.remove('auth-hidden');document.getElementById('authBusinessField').classList.remove('auth-hidden');authMsg('Your email is confirmed. Enter your business name once to finish setting up your account.');return}
+   const business=localStorage.getItem('suken-beje-pending-business-name')||'';
+   if(!business){
+     document.getElementById('authWrap').classList.remove('auth-hidden');
+     showSignUp();
+     authMsg('Your account is signed in, but business setup has not been completed. Enter your business name once to finish setup.');
+     return;
+   }
    const result=await createBusinessForUser(business);
    if(result.error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Business setup failed: '+result.error);return}
    localStorage.removeItem('suken-beje-pending-business-name');
- }else{
-   activeBusinessId=members[0].business_id;
-   if(members[0].businesses?.name){db.business=members[0].businesses.name}
-   localStorage.removeItem('suken-beje-pending-business-name');
+   const {data:created}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
+   if(created&&created.length) members.splice(0,members.length,...created);
  }
+ if(members&&members.length){
+   activeBusinessId=members[0].business_id;
+   if(members[0].businesses?.name)db.business=members[0].businesses.name;
+ }
+ document.getElementById('authWrap').classList.add('auth-hidden');
  document.getElementById('businessName').textContent=db.business;
+ document.getElementById('businessInput').value=db.business;
  await loadCloudProducts();
  const strip=document.getElementById('accountStrip');if(strip)strip.innerHTML='<span>Signed in: '+esc(user.email||'')+'</span><button onclick="signOut()">Sign out</button>';
  render();
@@ -117,7 +165,7 @@ async function loadCloudProducts(){
  db.products=(data||[]).map(p=>({id:p.id,name:p.name,qty:Number(p.quantity),low:Number(p.low_stock_threshold),cost:Number(p.cost_price),price:Number(p.selling_price)}));
  render();
 }
-async function signOut(){await supa.auth.signOut();currentUser=null;activeBusinessId=null;document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('You are signed out. Sign in to continue.')}
+async function signOut(){await supa.auth.signOut();currentUser=null;activeBusinessId=null;document.getElementById('authWrap').classList.remove('auth-hidden');showSignIn();authMsg('You are signed out. Sign in with your email and password.');}
 const KEY='suken-beje-v1';let db=load(),lang='en';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],customers:[],transactions:[],business:'My business'}}catch(e){return{products:[],customers:[],transactions:[],business:'My business'}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
@@ -142,5 +190,18 @@ function clearData(){if(!confirm('Delete data stored in this browser? Export a b
 function toggleLang(){lang=lang==='en'?'am':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.getElementById('lang').textContent=lang==='en'?'አማርኛ':'English'}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 render();
+supa.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){
+   document.getElementById('authWrap').classList.remove('auth-hidden');
+   document.getElementById('recoveryPanel').classList.remove('auth-hidden');
+   document.getElementById('signInBtn').classList.add('auth-hidden');
+   document.getElementById('signUpBtn').classList.add('auth-hidden');
+   document.getElementById('forgotBtn').classList.add('auth-hidden');
+   document.getElementById('authBusinessField').classList.add('auth-hidden');
+   authMsg('Choose a new password for your account.');
+ } else if(session && event==='SIGNED_IN'){
+   enterApp(session.user);
+ }
+});
 supa.auth.getSession().then(({data})=>{if(data.session)enterApp(data.session.user)});
 </script></div></body></html>
