@@ -107,29 +107,44 @@ async function signUp(){
  localStorage.removeItem('suken-beje-pending-business-name');
  await enterApp(data.session.user);
 }
+let pendingOtpEmail='',otpRequestInFlight=false;
 async function sendSignInCode(){
- const email=document.getElementById('authEmail').value.trim();
+ const email=document.getElementById('authEmail').value.trim().toLowerCase();
  if(!email){authMsg('Enter your account email first.');return}
- authBusy(true);authMsg('Sending your sign-in code…');
- const {error}=await supa.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
- authBusy(false);
- if(error){authMsg('Could not send sign-in code: '+error.message);return}
- document.getElementById('otpField').classList.remove('auth-hidden');
- document.getElementById('verifyOtpBtn').classList.remove('auth-hidden');
- document.getElementById('sendOtpAgainBtn').classList.remove('auth-hidden');
- document.getElementById('signInBtn').classList.add('auth-hidden');
- document.getElementById('forgotBtn').classList.add('auth-hidden');
- authMsg('A six-digit sign-in code was sent to '+email+'. Enter it below. Check spam too.');
+ if(otpRequestInFlight)return;
+ otpRequestInFlight=true;authBusy(true);
+ document.getElementById('authOtp').value='';
+ authMsg('Sending a sign-in code to '+email+'…');
+ try{
+   const {error}=await supa.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+   if(error){authMsg('Could not send sign-in code: '+error.message);return}
+   pendingOtpEmail=email;
+   document.getElementById('authEmail').value=email;
+   document.getElementById('otpField').classList.remove('auth-hidden');
+   document.getElementById('verifyOtpBtn').classList.remove('auth-hidden');
+   document.getElementById('sendOtpAgainBtn').classList.remove('auth-hidden');
+   document.getElementById('signInBtn').classList.add('auth-hidden');
+   document.getElementById('forgotBtn').classList.add('auth-hidden');
+   authMsg('A new six-digit code was sent to '+email+'. Only the newest code works. Enter it here.');
+ }catch(e){authMsg('Could not send sign-in code: '+(e?.message||String(e)))}
+ finally{otpRequestInFlight=false;authBusy(false)}
 }
 async function verifySignInCode(){
- const email=document.getElementById('authEmail').value.trim();
- const token=document.getElementById('authOtp').value.replace(/\\s+/g,'');
+ const email=document.getElementById('authEmail').value.trim().toLowerCase();
+ const token=document.getElementById('authOtp').value.replace(/\s/g,'').trim();
  if(!email||!/^[0-9]{6}$/.test(token)){authMsg('Enter your email and the six-digit code.');return}
- authBusy(true);authMsg('Checking your code…');
+ if(!pendingOtpEmail){authMsg('No active sign-in code request was recorded. Tap “Email me a sign-in code” and use the code from that email.');return}
+ if(email!==pendingOtpEmail){authMsg('This code was sent to '+pendingOtpEmail+'. Restore that email address or request a new code.');return}
+ authBusy(true);authMsg('Checking the latest code for '+email+'…');
  try{
    const result=await supa.auth.verifyOtp({email,token,type:'email'});
-   if(result.error){authMsg('Verification failed: '+result.error.message+'. Request a fresh code and use the newest email.');return}
-   if(!result.data?.session||!result.data?.user){authMsg('The code was accepted but no login session was returned. Please request a new code.');return}
+   if(result.error){
+     const m=result.error.message||'Verification failed';
+     authMsg('Supabase rejected this code: '+m+'. A code can be used once and a newer request invalidates older codes. If this was the only code requested, the email template or Supabase OTP settings need checking.');
+     return;
+   }
+   if(!result.data?.session||!result.data?.user){authMsg('The code was accepted but Supabase did not return a login session. Please sign in again.');return}
+   pendingOtpEmail='';
    currentUser=result.data.user;
    authMsg('Code accepted. Loading your business…');
    await enterApp(result.data.user);
