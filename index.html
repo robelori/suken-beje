@@ -123,12 +123,16 @@ async function sendSignInCode(){
 }
 async function verifySignInCode(){
  const email=document.getElementById('authEmail').value.trim(),token=document.getElementById('authOtp').value.trim();
- if(!email||!/^\\d{6}$/.test(token)){authMsg('Enter your email and the six-digit code.');return}
+ if(!email||!/^\d{6}$/.test(token)){authMsg('Enter your email and the six-digit code.');return}
  authBusy(true);authMsg('Verifying code…');
- const {data,error}=await supa.auth.verifyOtp({email,token,type:'email'});
- authBusy(false);
- if(error){authMsg('Code verification failed: '+error.message);return}
- if(data.session)await enterApp(data.user);
+ try{
+   const {data,error}=await supa.auth.verifyOtp({email,token,type:'email'});
+   if(error){authMsg('Code verification failed: '+error.message);return}
+   if(!data.session){authMsg('Code accepted, but no sign-in session was returned. Please request a new code and try again.');return}
+   authMsg('Signed in. Opening your business…');
+   await enterApp(data.user);
+ }catch(e){authMsg('Sign-in could not finish: '+(e?.message||'Please check your connection and try again.'))}
+ finally{authBusy(false)}
 }
 async function sendPasswordReset(){
  const email=document.getElementById('authEmail').value.trim();
@@ -145,15 +149,17 @@ async function sendPasswordReset(){
 }
 async function verifyRecoveryCode(){
  const email=document.getElementById('authEmail').value.trim(),token=document.getElementById('authOtp').value.trim();
- if(!email||!/^\\d{6}$/.test(token)){authMsg('Enter your email and the six-digit recovery code.');return}
+ if(!email||!/^\d{6}$/.test(token)){authMsg('Enter your email and the six-digit recovery code.');return}
  authBusy(true);authMsg('Verifying recovery code…');
- const {error}=await supa.auth.verifyOtp({email,token,type:'recovery'});
- authBusy(false);
- if(error){authMsg('Recovery code verification failed: '+error.message);return}
- document.getElementById('otpField').classList.add('auth-hidden');
- document.getElementById('verifyRecoveryBtn').classList.add('auth-hidden');
- document.getElementById('recoveryPanel').classList.remove('auth-hidden');
- authMsg('Code verified. Choose your new password below. Your old password is not needed.');
+ try{
+   const {error}=await supa.auth.verifyOtp({email,token,type:'recovery'});
+   if(error){authMsg('Recovery code verification failed: '+error.message);return}
+   document.getElementById('otpField').classList.add('auth-hidden');
+   document.getElementById('verifyRecoveryBtn').classList.add('auth-hidden');
+   document.getElementById('recoveryPanel').classList.remove('auth-hidden');
+   authMsg('Code verified. Choose your new password below. Your old password is not needed.');
+ }catch(e){authMsg('Recovery verification failed: '+(e?.message||'Please try again.'))}
+ finally{authBusy(false)}
 }
 async function saveNewPassword(){
  const p=document.getElementById('newPassword').value,c=document.getElementById('confirmNewPassword').value;
