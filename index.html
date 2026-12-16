@@ -59,9 +59,10 @@ async function signUp(){
  const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
  if(!email||password.length<6||!business){authMsg('Enter your email, a password of at least 6 characters, and your business name.');return}
  authBusy(true);authMsg('Creating your account…');
+ localStorage.setItem('suken-beje-pending-business-name',business);
  const {data,error}=await supa.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
- if(error){authMsg(error.message);authBusy(false);return}
- if(!data.session){authMsg('Account created. Check your email for the confirmation link, then return here and sign in.');authBusy(false);return}
+ if(error){localStorage.removeItem('suken-beje-pending-business-name');authMsg(error.message);authBusy(false);return}
+ if(!data.session){authMsg('Account created. Check your email for the confirmation link. Your business name is saved; after confirming, return here and sign in with the same email and password.');authBusy(false);return}
  currentUser=data.session.user;
  const boot=await createBusinessForUser(business);
  authBusy(false);
@@ -93,12 +94,15 @@ async function enterApp(user){
  const {data:members,error}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
  if(error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Could not load your business: '+error.message);return}
  if(!members||!members.length){
-   const business=document.getElementById('authBusiness').value.trim()||'My business';
+   const business=localStorage.getItem('suken-beje-pending-business-name')||document.getElementById('authBusiness').value.trim();
+   if(!business){document.getElementById('authWrap').classList.remove('auth-hidden');document.getElementById('authBusinessField').classList.remove('auth-hidden');authMsg('Your email is confirmed. Enter your business name once to finish setting up your account.');return}
    const result=await createBusinessForUser(business);
    if(result.error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Business setup failed: '+result.error);return}
+   localStorage.removeItem('suken-beje-pending-business-name');
  }else{
    activeBusinessId=members[0].business_id;
    if(members[0].businesses?.name){db.business=members[0].businesses.name}
+   localStorage.removeItem('suken-beje-pending-business-name');
  }
  document.getElementById('businessName').textContent=db.business;
  await loadCloudProducts();
