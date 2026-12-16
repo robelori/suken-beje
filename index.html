@@ -360,7 +360,8 @@ function applyLanguage(){
   });
  });
  document.documentElement.lang=lang;
-}\nfunction toast(s){if(lang==="am"){const t={"Complete product details.":"እባክዎ የምርቱን መረጃ ሙሉ ያድርጉ።","Sign in first.":"እባክዎ መጀመሪያ ይግቡ።","Check product and available quantity.":"ምርቱን እና ያለውን መጠን ያረጋግጡ።","Choose a customer for credit.":"ለብድር ደንበኛ ይምረጡ።","Sale recorded; stock updated.":"ሽያጩ ተመዝግቧል፤ ክምችቱ ተዘምኗል።"};s=t[s]||s}let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+}
+function toast(s){if(lang==="am"){const t={"Complete product details.":"እባክዎ የምርቱን መረጃ ሙሉ ያድርጉ።","Sign in first.":"እባክዎ መጀመሪያ ይግቡ።","Check product and available quantity.":"ምርቱን እና ያለውን መጠን ያረጋግጡ።","Choose a customer for credit.":"ለብድር ደንበኛ ይምረጡ።","Sale recorded; stock updated.":"ሽያጩ ተመዝግቧል፤ ክምችቱ ተዘምኗል።"};s=t[s]||s}let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
 render();
 supa.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'){
