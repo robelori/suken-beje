@@ -36,7 +36,8 @@
 <button class="primary auth-hidden" id="verifyOtpBtn" onclick="verifySignInCode()">Verify email & continue</button>
 <button class="primary auth-hidden" id="signUpBtn" onclick="showSignUp()">Create account</button>
 <button class="secondary auth-hidden" id="sendOtpAgainBtn" onclick="resendSignupCode()">Resend verification email</button>
-<button class="secondary" id="backToSignInBtn" onclick="showSignIn()">Already have an account? Sign in</button>
+<button class="secondary auth-hidden" id="backToSignInBtn" onclick="showSignIn()">Already have an account? Sign in</button>
+<button class="secondary" id="createAccountLink" onclick="showSignUp()">New here? Create an account</button>
 <button class="secondary" id="forgotBtn" onclick="sendPasswordReset()">Forgot password?</button>
 <button class="primary auth-hidden" id="verifyRecoveryBtn" onclick="verifyRecoveryCode()">Verify recovery code</button>
 <button class="primary auth-hidden" id="finishSetupBtn" onclick="completeBusinessSetup()">Finish business setup</button>
@@ -46,7 +47,7 @@
   <div class="field"><label for="confirmNewPassword">Confirm new password</label><input id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter it again"></div>
   <button class="primary" onclick="saveNewPassword()">Save new password</button>
 </div>
-</div></div>div class="app">
+</div></div><div class="app">
 <header class="top"><div class="head"><div class="brand"><div class="logo">ሱ</div><div><b>ሱቄን በእጄ</b><small>SUKEN BEJE · BUSINESS APP</small></div></div><button class="lang" id="lang" onclick="toggleLang()">አማርኛ</button></div><div class="welcome"><small data-en="YOUR BUSINESS" data-am="የእርስዎ ንግድ">YOUR BUSINESS</small><h1 data-en="Welcome back 👋" data-am="እንኳን ደህና መጡ 👋">Welcome back 👋</h1><p id="businessName">My business · Ethiopia</p></div></header>
 <main>
 <div class="account-strip" id="accountStrip"><span>Connect your account</span></div>
@@ -54,7 +55,7 @@
 <section class="screen" id="inventory"><div class="heading">Inventory</div><input id="productSearch" placeholder="Search products…" oninput="render()"><div class="panel" style="margin-top:12px"><div class="panel-title">Products</div><div id="products"></div></div><button class="primary" onclick="openModal('productModal')">＋ Add product</button></section>
 <section class="screen" id="sales"><div class="heading">Sales & expenses</div><div class="panel"><div class="panel-title">Transactions</div><div id="transactions" class="empty">No transactions yet.</div></div><button class="primary" onclick="openModal('saleModal')">＋ Record sale</button><button class="primary secondary" onclick="openModal('expenseModal')">＋ Add expense</button></section>
 <section class="screen" id="customers"><div class="heading">Customers & credit</div><div class="panel"><div class="panel-title">Customer balances</div><div id="customerList" class="empty">No customers yet.</div></div><button class="primary" onclick="openModal('customerModal')">＋ Add customer</button></section>
-<section class="screen" id="settings"><div class="heading">Settings</div><div class="panel"><div class="field"><label>Business name</label><input id="businessInput" placeholder="Your shop name"></div><button class="primary" onclick="saveBusiness()">Save business name</button></div><div class="panel"><div class="panel-title">Your data</div><p class="muted">This version stores data only in this browser on this device. Export a backup regularly.</p><button class="primary secondary" onclick="exportData()">Export backup</button><button class="primary secondary" onclick="clearData()">Clear local data</button></div></section>
+<section class="screen" id="settings"><div class="heading">Settings</div><div class="panel"><div class="field"><label>Business name</label><input id="businessInput" placeholder="Your shop name"></div><button class="primary" onclick="saveBusiness()">Save business name</button></div><div class="panel"><div class="panel-title">Change password</div><div class="field"><label>Current password</label><input id="settingsCurrentPassword" type="password" autocomplete="current-password" placeholder="Current password"></div><div class="field"><label>New password</label><input id="settingsNewPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters"></div><div class="field"><label>Confirm new password</label><input id="settingsConfirmPassword" type="password" autocomplete="new-password" placeholder="Repeat new password"></div><button class="primary" onclick="changePasswordInSettings()">Update password</button></div><div class="panel"><div class="panel-title">Your data</div><p class="muted">This version stores data only in this browser on this device. Export a backup regularly.</p><button class="primary secondary" onclick="exportData()">Export backup</button><button class="primary secondary" onclick="clearData()">Clear local data</button></div></section>
 </main>
 <nav class="bottom"><button class="nav active" data-id="home" onclick="go('home')"><b>⌂</b>Home</button><button class="nav" data-id="inventory" onclick="go('inventory')"><b>▤</b>Stock</button><button class="nav" data-id="sales" onclick="go('sales')"><b>⇄</b>Sales</button><button class="nav" data-id="customers" onclick="go('customers')"><b>♙</b>Customers</button><button class="nav" data-id="settings" onclick="go('settings')"><b>⚙</b>Settings</button></nav>
 <div class="modal" id="productModal"><div class="sheet"><div class="sheethead"><h3>Add product</h3><button class="close" onclick="closeModal('productModal')">×</button></div><div class="field"><label>Product name</label><input id="pName"></div><div class="row"><div class="field"><label>Quantity</label><input id="pQty" type="number" min="0"></div><div class="field"><label>Low stock alert</label><input id="pLow" type="number" min="0" value="5"></div></div><div class="row"><div class="field"><label>Cost (ETB)</label><input id="pCost" type="number" min="0"></div><div class="field"><label>Selling price (ETB)</label><input id="pPrice" type="number" min="0"></div></div><button class="primary" onclick="addProduct()">Save product</button></div></div>
@@ -71,7 +72,7 @@ function authMsg(s){document.getElementById('authMessage').textContent=s}
 function authBusy(v){['signInBtn','signUpBtn','forgotBtn','verifyOtpBtn','verifyRecoveryBtn','sendOtpAgainBtn'].forEach(id=>{const e=document.getElementById(id);if(e)e.disabled=v})}
 function showSignUp(){
  document.getElementById('authTitle').textContent='Create your account';
- document.getElementById('authSubtitle').textContent='Set up your business workspace. We will send a verification code to your email.';
+ document.getElementById('authSubtitle').textContent='Create your business account with an email and password. No verification code needed.';
  document.getElementById('authBusinessField').classList.remove('auth-hidden');
  document.getElementById('authPasswordField').classList.remove('auth-hidden');
  document.getElementById('authPassword').autocomplete='new-password';
@@ -84,6 +85,7 @@ function showSignUp(){
  document.getElementById('signUpBtn').classList.remove('auth-hidden');
  document.getElementById('signUpBtn').textContent='Create business account';
  document.getElementById('backToSignInBtn').classList.remove('auth-hidden');
+ document.getElementById('createAccountLink').classList.add('auth-hidden');
  authMsg('Enter your email, a password of at least 8 characters, and your business name.');
 }
 function showSignIn(){
@@ -92,6 +94,7 @@ function showSignIn(){
  document.getElementById('signInBtn').classList.remove('auth-hidden');
  document.getElementById('forgotBtn').classList.remove('auth-hidden');
  document.getElementById('backToSignInBtn').classList.add('auth-hidden');
+ document.getElementById('createAccountLink').classList.remove('auth-hidden');
  document.getElementById('finishSetupBtn').classList.add('auth-hidden');
  document.getElementById('authTitle').textContent='Welcome back';
  document.getElementById('authSubtitle').textContent='Manage your shop with confidence. Sign in to continue to your Suken Beje workspace.';
@@ -115,30 +118,17 @@ async function signUp(){
  const email=document.getElementById('authEmail').value.trim().toLowerCase(),password=document.getElementById('authPassword').value,business=document.getElementById('authBusiness').value.trim();
  if(!email||password.length<8||!business){authMsg('Enter a valid email, a password of at least 8 characters, and your business name.');return}
  authBusy(true);authMsg('Creating your account…');
- localStorage.setItem('suken-beje-pending-business-name',business);
  try{
    const {data,error}=await supa.auth.signUp({email,password});
    if(error){authMsg(error.message);return}
-   if(data.session){
-     currentUser=data.session.user;
-     const setup=await createBusinessForUser(business);
-     if(setup.error){authMsg('Account created, but business setup needs attention: '+setup.error);return}
-     localStorage.removeItem('suken-beje-pending-business-name');
-     await enterApp(data.session.user);return;
-   }
-   pendingOtpEmail=email;
-   document.getElementById('authBusinessField').classList.add('auth-hidden');
-   document.getElementById('authPasswordField').classList.add('auth-hidden');
-   document.getElementById('signUpBtn').classList.add('auth-hidden');
-   document.getElementById('backToSignInBtn').classList.add('auth-hidden');
-   document.getElementById('otpField').classList.remove('auth-hidden');
-   document.getElementById('verifyOtpBtn').classList.remove('auth-hidden');
-   document.getElementById('sendOtpAgainBtn').classList.remove('auth-hidden');
-   document.getElementById('authOtp').value='';
-   authMsg('Your account is created. Check your inbox and spam folder for the six-digit verification code.');
+   if(!data.session||!data.user){authMsg('Supabase email confirmation is still enabled. Disable email confirmations in Supabase Auth settings to allow password-only signup. No verification code will be requested here.');return}
+   currentUser=data.user;
+   const setup=await createBusinessForUser(business);
+   if(setup.error){authMsg('Account created, but business setup needs attention: '+setup.error);return}
+   await enterApp(data.user);
  }catch(e){authMsg('Could not create account: '+(e?.message||String(e)))}
  finally{authBusy(false)}
-}
+ }
 let pendingOtpEmail='',otpRequestInFlight=false;
 async function resendSignupCode(){
  const email=pendingOtpEmail||document.getElementById('authEmail').value.trim().toLowerCase();
@@ -241,6 +231,19 @@ async function saveNewPassword(){
  const {data}=await supa.auth.getSession();
  if(data.session) await enterApp(data.session.user);
 }
+async function changePasswordInSettings(){
+ const current=document.getElementById('settingsCurrentPassword').value;
+ const next=document.getElementById('settingsNewPassword').value;
+ const confirmNext=document.getElementById('settingsConfirmPassword').value;
+ if(!current||next.length<8||next!==confirmNext){toast('Enter your current password and matching new passwords (at least 8 characters).');return}
+ if(!currentUser?.email){toast('Please sign in again.');return}
+ const check=await supa.auth.signInWithPassword({email:currentUser.email,password:current});
+ if(check.error){toast('Current password is incorrect.');return}
+ const update=await supa.auth.updateUser({password:next});
+ if(update.error){toast('Could not update password: '+update.error.message);return}
+ ['settingsCurrentPassword','settingsNewPassword','settingsConfirmPassword'].forEach(id=>document.getElementById(id).value='');
+ toast('Password updated successfully.');
+}
 async function completeBusinessSetup(){
  const name=document.getElementById('authBusiness').value.trim();
  if(!name){authMsg('Enter your business name to finish setup.');return}
@@ -314,7 +317,7 @@ async function loadCloudProducts(){
  db.products=(data||[]).map(p=>({id:p.id,name:p.name,qty:Number(p.quantity),low:Number(p.low_stock_threshold),cost:Number(p.cost_price),price:Number(p.selling_price)}));
  render();
 }
-async function signOut(){await supa.auth.signOut();currentUser=null;activeBusinessId=null;document.getElementById('authWrap').classList.remove('auth-hidden');showSignIn();authMsg('You are signed out. Request a six-digit email code to sign in.');}
+async function signOut(){await supa.auth.signOut();currentUser=null;activeBusinessId=null;document.getElementById('authWrap').classList.remove('auth-hidden');showSignIn();authMsg('You are signed out. Sign in with your email and password.');}
 const KEY='suken-beje-v1';let db=load(),lang='en';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],customers:[],transactions:[],business:'My business'}}catch(e){return{products:[],customers:[],transactions:[],business:'My business'}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
