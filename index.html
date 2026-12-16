@@ -122,17 +122,20 @@ async function sendSignInCode(){
  authMsg('A six-digit sign-in code was sent to '+email+'. Enter it below. Check spam too.');
 }
 async function verifySignInCode(){
- const email=document.getElementById('authEmail').value.trim(),token=document.getElementById('authOtp').value.trim();
- if(!email||!/^\d{6}$/.test(token)){authMsg('Enter your email and the six-digit code.');return}
- authBusy(true);authMsg('Verifying code…');
+ const email=document.getElementById('authEmail').value.trim();
+ const token=document.getElementById('authOtp').value.replace(/\\s+/g,'');
+ if(!email||!/^[0-9]{6}$/.test(token)){authMsg('Enter your email and the six-digit code.');return}
+ authBusy(true);authMsg('Checking your code…');
  try{
-   const {data,error}=await supa.auth.verifyOtp({email,token,type:'email'});
-   if(error){authMsg('Code verification failed: '+error.message);return}
-   if(!data.session){authMsg('Code accepted, but no sign-in session was returned. Please request a new code and try again.');return}
-   authMsg('Signed in. Opening your business…');
-   await enterApp(data.user);
- }catch(e){authMsg('Sign-in could not finish: '+(e?.message||'Please check your connection and try again.'))}
- finally{authBusy(false)}
+   const result=await supa.auth.verifyOtp({email,token,type:'email'});
+   if(result.error){authMsg('Verification failed: '+result.error.message+'. Request a fresh code and use the newest email.');return}
+   if(!result.data?.session||!result.data?.user){authMsg('The code was accepted but no login session was returned. Please request a new code.');return}
+   currentUser=result.data.user;
+   authMsg('Code accepted. Loading your business…');
+   await enterApp(result.data.user);
+ }catch(e){
+   authMsg('Could not complete sign-in: '+(e?.message||String(e)));
+ }finally{authBusy(false)}
 }
 async function sendPasswordReset(){
  const email=document.getElementById('authEmail').value.trim();
@@ -193,37 +196,49 @@ async function createBusinessForUser(name){
 }
 async function enterApp(user){
  currentUser=user;
- const {data:members,error}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
- if(error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Could not load your business: '+error.message);return}
- if(!members||!members.length){
-   const business=localStorage.getItem('suken-beje-pending-business-name')||'';
-   if(!business){
-     document.getElementById('authWrap').classList.remove('auth-hidden');
-     document.getElementById('authBusinessField').classList.remove('auth-hidden');
-     document.getElementById('signInBtn').classList.add('auth-hidden');
-     document.getElementById('signUpBtn').classList.add('auth-hidden');
-     document.getElementById('forgotBtn').classList.add('auth-hidden');
-     document.getElementById('backToSignInBtn').classList.add('auth-hidden');
-     document.getElementById('finishSetupBtn').classList.remove('auth-hidden');
-     authMsg('Your account is signed in. Enter your business name once to finish setup.');
-     return;
+ const wrap=document.getElementById('authWrap');
+ try{
+   authMsg('Loading your business…');
+   const {data:members,error}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
+   if(error)throw new Error('Could not load business membership: '+error.message);
+   if(!members||!members.length){
+     const pending=localStorage.getItem('suken-beje-pending-business-name')||'';
+     if(!pending){
+       wrap.classList.remove('auth-hidden');
+       document.getElementById('authBusinessField').classList.remove('auth-hidden');
+       document.getElementById('authPasswordField').classList.add('auth-hidden');
+       document.getElementById('otpField').classList.add('auth-hidden');
+       document.getElementById('signInBtn').classList.add('auth-hidden');
+       document.getElementById('verifyOtpBtn').classList.add('auth-hidden');
+       document.getElementById('sendOtpAgainBtn').classList.add('auth-hidden');
+       document.getElementById('signUpBtn').classList.add('auth-hidden');
+       document.getElementById('forgotBtn').classList.add('auth-hidden');
+       document.getElementById('backToSignInBtn').classList.add('auth-hidden');
+       document.getElementById('finishSetupBtn').classList.remove('auth-hidden');
+       authMsg('You are signed in. Enter your business name once, then tap Finish business setup.');
+       return;
+     }
+     const created=await createBusinessForUser(pending);
+     if(created.error)throw new Error('Business setup failed: '+created.error);
+     localStorage.removeItem('suken-beje-pending-business-name');
+     const again=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
+     if(again.error)throw new Error('Business was created, but could not reload membership: '+again.error.message);
+     if(!again.data?.length)throw new Error('Business was created but your owner membership was not found. Please contact support before trying again.');
+     members.splice(0,members.length,...again.data);
    }
-   const result=await createBusinessForUser(business);
-   if(result.error){document.getElementById('authWrap').classList.remove('auth-hidden');authMsg('Business setup failed: '+result.error);return}
-   localStorage.removeItem('suken-beje-pending-business-name');
-   const {data:created}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
-   if(created&&created.length) members.splice(0,members.length,...created);
- }
- if(members&&members.length){
    activeBusinessId=members[0].business_id;
    if(members[0].businesses?.name)db.business=members[0].businesses.name;
+   document.getElementById('businessName').textContent=db.business;
+   document.getElementById('businessInput').value=db.business;
+   await loadCloudProducts();
+   const strip=document.getElementById('accountStrip');
+   if(strip)strip.innerHTML='<span>Signed in: '+esc(user.email||'')+'</span><button onclick="signOut()">Sign out</button>';
+   render();
+   wrap.classList.add('auth-hidden');
+ }catch(e){
+   wrap.classList.remove('auth-hidden');
+   authMsg('You are authenticated, but dashboard setup failed: '+(e?.message||String(e)));
  }
- document.getElementById('authWrap').classList.add('auth-hidden');
- document.getElementById('businessName').textContent=db.business;
- document.getElementById('businessInput').value=db.business;
- await loadCloudProducts();
- const strip=document.getElementById('accountStrip');if(strip)strip.innerHTML='<span>Signed in: '+esc(user.email||'')+'</span><button onclick="signOut()">Sign out</button>';
- render();
 }
 async function loadCloudProducts(){
  if(!activeBusinessId)return;
