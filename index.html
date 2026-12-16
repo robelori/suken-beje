@@ -272,7 +272,9 @@ async function createBusinessForUser(name){
 async function enterApp(user){
  currentUser=user;
  const wrap=document.getElementById('authWrap');
+ let setupStage='starting';
  try{
+   setupStage='loading business membership';
    authMsg('Loading your business…');
    const {data:members,error}=await supa.from('business_members').select('business_id, businesses(id,name)').eq('user_id',user.id).limit(1);
    if(error)throw new Error('Could not load business membership: '+error.message);
@@ -301,18 +303,22 @@ async function enterApp(user){
      if(!again.data?.length)throw new Error('Business was created but your owner membership was not found. Please contact support before trying again.');
      members.splice(0,members.length,...again.data);
    }
+   setupStage='selecting active business';
    activeBusinessId=members[0].business_id;
    if(members[0].businesses?.name)db.business=members[0].businesses.name;
    document.getElementById('businessName').textContent=db.business;
    document.getElementById('businessInput').value=db.business;
+   setupStage='loading products';
    await loadCloudProducts();
    const strip=document.getElementById('accountStrip');
    if(strip)strip.innerHTML='<span>Signed in: '+esc(user.email||'')+'</span><button onclick="signOut()">Sign out</button>';
+   setupStage='rendering dashboard';
    render();
    wrap.classList.add('auth-hidden');
  }catch(e){
+   console.error('Suqen Beje dashboard setup failed at:',setupStage,e);
    wrap.classList.remove('auth-hidden');
-   authMsg('You are authenticated, but dashboard setup failed: '+(e?.message||String(e)));
+   authMsg('You are authenticated, but dashboard setup failed during '+setupStage+': '+(e?.message||String(e)));
  }
 }
 async function loadCloudProducts(){
