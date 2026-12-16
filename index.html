@@ -62,6 +62,7 @@ async function signUp(){
  const {data,error}=await supa.auth.signUp({email,password});
  if(error){authMsg(error.message);authBusy(false);return}
  if(!data.session){authMsg('Account created. Check your email for the confirmation link, then return here and sign in.');authBusy(false);return}
+ currentUser=data.session.user;
  const boot=await createBusinessForUser(business);
  authBusy(false);
  if(boot.error){authMsg('Your account was created, but business setup needs attention: '+boot.error);return}
@@ -106,6 +107,7 @@ async function enterApp(user){
 }
 async function loadCloudProducts(){
  if(!activeBusinessId)return;
+ try{if(!localStorage.getItem('suken-beje-local-before-cloud'))localStorage.setItem('suken-beje-local-before-cloud',JSON.stringify(db));}catch(e){}
  const {data,error}=await supa.from('products').select('*').eq('business_id',activeBusinessId).eq('is_active',true).order('created_at',{ascending:false});
  if(error){toast('Inventory cloud load failed: '+error.message);return}
  db.products=(data||[]).map(p=>({id:p.id,name:p.name,qty:Number(p.quantity),low:Number(p.low_stock_threshold),cost:Number(p.cost_price),price:Number(p.selling_price)}));
